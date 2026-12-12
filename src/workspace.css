@@ -1,0 +1,363 @@
+dialog {
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 25px 100px #0f191240;
+  width: min(464px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: min(90dvh, 930px);
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: open 0.18s ease-out;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+dialog.wide {
+  width: min(610px, calc(100vw - 32px));
+}
+dialog::backdrop {
+  background: #0e161079;
+  backdrop-filter: blur(4px);
+}
+.dialogBody {
+  padding: 26px;
+}
+.modalTop {
+  margin-bottom: 20px;
+}
+.modalTop h2 {
+  font-size: 23px;
+}
+label:not(.row) {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 710;
+}
+input:not([type='checkbox'], [type='file']),
+select,
+textarea {
+  display: block;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #dfe3dd;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 590;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #8cc936;
+  outline-offset: 0;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input::placeholder,
+textarea::placeholder {
+  font-weight: 500;
+  color: #858b84;
+}
+textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23191c1b' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 9px) center;
+  cursor: pointer;
+}
+select.selectSmall {
+  min-height: 33px;
+  width: auto;
+  padding: 6px 31px 6px 11px;
+  font-size: 12px;
+  font-weight: 670;
+  border-color: #e3e5e2;
+}
+form.stack,
+dialog .stack {
+  gap: 17px;
+}
+label.search:not(.row) {
+  display: flex;
+  position: relative;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+}
+.search svg {
+  position: absolute;
+  left: 13px;
+  color: var(--soft);
+}
+.search input:not([type='checkbox'], [type='file']) {
+  padding-left: 42px;
+}
+.scrollList {
+  max-height: 300px;
+  overflow: auto;
+  scrollbar-width: thin;
+  margin-top: 12px;
+}
+.scrollList.tall {
+  max-height: 800px;
+}
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  color: white;
+  background: #20251f;
+  padding: 13px 22px;
+  box-shadow: 0 8px 26px #0001;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 650;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  text-align: center;
+  max-width: 95%;
+}
+.toast.shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.waterAmount {
+  font-size: 15px;
+  margin-top: 20px;
+  color: var(--soft);
+}
+.waterAmount strong {
+  font-size: 27px;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.hydrate {
+  margin-top: 20px;
+  gap: 8px;
+}
+.hydrate .outline {
+  flex: 1;
+  gap: 4px;
+  padding: 10px 5px;
+  font-size: 12px;
+}
+.hydrate .outline svg {
+  width: 15px;
+}
+.mealGroup {
+  padding: 22px 0;
+}
+.mealGroup + .mealGroup {
+  border-top: 1px solid var(--line);
+}
+.mealGroup .between h3 svg {
+  color: #636b62;
+}
+.mealGroup > small {
+  margin-top: 10px;
+  display: block;
+}
+.summary {
+  background: #f1f5ee;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.note {
+  background: var(--canvas);
+  padding: 16px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+.exercise,
+.picker {
+  padding: 16px;
+  border: 1px solid #e3e6e2;
+  border-radius: 15px;
+}
+.exercise .compact .icon {
+  width: 27px;
+  height: 27px;
+}
+.previous {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+.sets {
+  display: grid;
+  grid-template-columns: 30px 1fr 1fr 32px;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  margin: 15px 0;
+}
+.sets.liveSets {
+  grid-template-columns: 30px 1fr 1fr 44px 32px;
+}
+.setRow {
+  display: contents;
+}
+.setRow input:not([type='checkbox'], [type='file']) {
+  text-align: center;
+  min-height: 40px;
+  padding: 7px 4px;
+}
+.setRow.done input:not([type='checkbox'], [type='file']) {
+  background: #f2fae6;
+  border-color: #dbe9c8;
+}
+.icon.doneBtn {
+  border-radius: 11px;
+  width: 37px;
+  height: 37px;
+  background: #edf0ea;
+  margin: auto;
+}
+.icon.doneBtn[aria-pressed='true'],
+.icon.doneBtn.checked {
+  background: var(--lime);
+  color: #152210;
+}
+.picker select {
+  width: auto;
+  max-width: 40%;
+}
+.exerciseResults {
+  overflow: auto;
+  max-height: 270px;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+.exerciseResults .listItem {
+  padding: 10px 0;
+}
+.workoutPage .liveCard {
+  position: sticky;
+  top: 24px;
+}
+.liveCard strong {
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.liveCard .rest {
+  background: #ecf8db;
+  border-radius: 12px;
+  padding: 8px 10px 8px 16px;
+  font-weight: 690;
+}
+.rest svg {
+  width: 18px;
+  height: 18px;
+}
+.planDay {
+  border-radius: 14px;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 13px 16px;
+  text-align: left;
+  background: #f6f7f5;
+}
+.planDay:hover {
+  background: #eef1eb;
+}
+.planDay.selected {
+  background: #e8f8ce;
+  box-shadow: inset 0 0 0 1px #bee182;
+}
+.planDay .planDate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+}
+.planDate b {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.planDay .grow small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+}
+.stack.calendar {
+  gap: 10px;
+  margin-top: 20px;
+}
+.switch {
+  border-radius: 25px;
+  width: 42px;
+  height: 25px;
+  background: #dfe3e0;
+  justify-content: flex-start;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.switch i {
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.2s;
+}
+.switch[aria-checked='true'] {
+  background: var(--brand);
+}
+.switch[aria-checked='true'] i {
+  transform: translateX(17px);
+}
+.weekdays {
+  margin-top: 10px;
+}
+.weekdays button {
+  min-height: 40px;
+  border-radius: 10px;
+  background: var(--canvas);
+  font-size: 12px;
+}
+.weekdays button[aria-pressed='true'] {
+  background: #e8f8ce;
+  box-shadow: inset 0 0 0 1px #bee182;
+}
