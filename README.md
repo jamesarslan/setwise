@@ -2,7 +2,7 @@
 
 A private training log for workouts, meals, personal records and progress.
 
-[Open the live demo](https://jamesarslan.com/fun/setwise/) · [Feature guide](FEATURES.md) · [MITNC-1.0 license](LICENSE)
+[Open the live demo](https://jamesarslan.com/fun/setwise/) · [Feature guide](FEATURES.md) · [MIT license](LICENSE)
 
 ![Setwise running with example data](docs/preview.webp)
 
@@ -49,4 +49,4 @@ Vite and any static host use browser storage. The Rust server injects a marker i
 
 ## License
 
-MITNC-1.0 © 2026 James Arslan. Third-party dependencies and bundled fonts retain their respective licenses.
+MIT © 2026 James Arslan. Third-party dependencies and bundled fonts retain their respective licenses.
